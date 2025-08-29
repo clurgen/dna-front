@@ -1,0 +1,133 @@
+:root {
+  --blue1: #ff3911;
+  --blue2: #f10000;
+  --bg: #0c1217;
+  --panel: #11202a;
+  --panel2: #0e1b23;
+  --bd: rgba(255, 255, 255, 0.12);
+  --bdSoft: rgba(255, 255, 255, 0.08);
+  --txt: #e9f1f6;
+  --dim: #d2bdb9;
+  --accent: #e21d2f;
+  --radius: 14px;
+  text-align: start !important;
+}
+
+/* page */
+.team-page {
+  color: var(--txt);
+  background: var(--bg);
+}
+.team-hero {
+  padding: 32px 0 10px;
+  text-align: center;
+  background: linear-gradient(90deg, var(--blue1), var(--blue2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.team-hero h1 {
+  font-size: clamp(36px, 6vw, 92px);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.team-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 16px 40px;
+}
+
+/* section */
+.team-section {
+  margin: 18px 0 26px;
+  background: linear-gradient(180deg, var(--panel2), var(--panel));
+  border-radius: 12px;
+  border: 1px solid var(--bdSoft);
+  padding: 18px;
+}
+.team-section__title {
+  margin: 0 0 12px;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: #ff6161;
+  border-bottom: 1px solid var(--bdSoft);
+  padding-bottom: 10px;
+}
+
+/* grille de cartes */
+.team-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+  .team-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* carte */
+.team-card {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 16px;
+  background: linear-gradient(180deg, #0f1a22, #0b151c);
+  border: 1px solid var(--bd);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  padding: 14px;
+}
+@media (max-width: 560px) {
+  .team-card {
+    grid-template-columns: 96px 1fr;
+  }
+}
+
+.team-card__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.team-card__avatar img {
+  width: 100%;
+  max-width: 130px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+}
+
+.team-card__name {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+.team-card__role {
+  color: #ff7171;
+  font-weight: 700;
+  margin: 2px 0 8px;
+}
+
+.team-card__facts {
+  margin: 0;
+  grid-template-columns: auto 1fr;
+  gap: 6px 10px;
+}
+.team-card__facts dt {
+  color: var(--dim);
+}
+.team-card__facts dd {
+  margin: 0;
+}
+
+/* accentuations */
+.team-card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.team-card__name::selection,
+.team-section__title::selection {
+  background: var(--accent);
+  color: #fff;
+}

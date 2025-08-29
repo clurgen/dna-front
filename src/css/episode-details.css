@@ -1,0 +1,23 @@
+.episode-detail-container {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 1rem;
+  color: white;
+}
+
+.episode-title {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.episode-description {
+  margin-bottom: 2rem;
+  font-style: italic;
+  opacity: 0.9;
+}
+
+.episode-info {
+  margin-top: 2rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}

@@ -1,0 +1,245 @@
+/* ===== Palette & tokens ===== */
+:root {
+  --nf-bg: #0b0b0d;
+  --nf-panel: #121214;
+  --nf-soft: #1a1b1e;
+  --nf-text: #e9e9ef;
+  --nf-dim: #a5a7b4;
+  --nf-accent: #e50914;
+  --nf-radius: 14px;
+  --nf-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  --nf-font:
+    ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue",
+    Arial;
+}
+
+/* ===== Page / header ===== */
+body {
+  background: radial-gradient(
+      1200px 600px at 50% -10%,
+      #19191c 0%,
+      var(--nf-bg) 55%
+    )
+    fixed;
+}
+.episode-detail-container {
+  max-width: 980px;
+  margin: 48px auto 80px;
+  padding: 0 20px;
+  color: var(--nf-text);
+  font-family: var(--nf-font);
+}
+.hero {
+  text-align: center;
+  margin-bottom: 18px;
+}
+.episode-title {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.meta {
+  display: inline-flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.chip {
+  background: linear-gradient(180deg, var(--nf-soft), #0f0f12);
+  border: 1px solid #23242a;
+  color: var(--nf-dim);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+.episode-description {
+  text-align: center;
+  opacity: 0.9;
+  margin: 10px 0 18px;
+  font-style: italic;
+}
+
+/* ===== Cadre du player ===== */
+.player-shell {
+  margin: 24px auto;
+  max-width: min(1400px, 96vw);
+  background: linear-gradient(180deg, #151518, #0d0d10);
+  border: 1px solid #23242a;
+  border-radius: calc(var(--nf-radius) + 4px);
+  padding: 10px;
+  box-shadow: var(--nf-shadow);
+}
+.netflix-player-wrapper {
+  width: 100%;
+  max-width: min(1280px, 92vw);
+  margin: 0 auto;
+}
+
+/* ===== Player Video.js ===== */
+.vjs-netflix {
+  width: 100%;
+  aspect-ratio: 16/9;
+  height: auto;
+  border-radius: var(--nf-radius);
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 0 0 1px #1f2026 inset;
+}
+
+/* Bouton lecture centré stylé */
+.vjs-netflix .vjs-big-play-button {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+.vjs-netflix .vjs-big-play-button .vjs-icon-placeholder:before {
+  font-size: 54px;
+}
+.vjs-netflix:hover .vjs-big-play-button {
+  transform: scale(1.04);
+  background: rgba(0, 0, 0, 0.7);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Barre de contrôle */
+.vjs-netflix .vjs-control-bar {
+  height: 50px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.55));
+  padding: 0 8px;
+}
+.vjs-netflix .vjs-control {
+  font-size: 16px;
+}
+.vjs-netflix .vjs-volume-panel {
+  margin-left: 6px;
+}
+.vjs-netflix .vjs-playback-rate {
+  min-width: 46px;
+}
+.vjs-netflix .vjs-remaining-time {
+  opacity: 0.9;
+}
+
+/* Timeline épaisse + couleurs */
+.vjs-netflix .vjs-progress-control {
+  height: 6px;
+}
+.vjs-netflix .vjs-progress-holder {
+  height: 6px !important;
+  border-radius: 999px;
+  background: #2a2b33;
+}
+.vjs-netflix .vjs-load-progress div {
+  background: #3b3c46;
+}
+.vjs-netflix .vjs-play-progress {
+  background: linear-gradient(90deg, var(--nf-accent), #ff5b65);
+}
+.vjs-netflix .vjs-slider-bar {
+  border-radius: 999px;
+}
+
+/* Focus / hover */
+.vjs-netflix .vjs-control:focus,
+.vjs-netflix .vjs-control:hover {
+  filter: brightness(1.15);
+}
+.vjs-netflix .vjs-control:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Sélecteur de qualité maison (optionnel) */
+.vjs-netflix .vjs-quality-selector {
+  appearance: none;
+  background: var(--nf-soft);
+  color: var(--nf-text);
+  border: 1px solid #2a2b33;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  margin-left: 8px;
+}
+.vjs-netflix .vjs-quality-selector:hover {
+  filter: brightness(1.1);
+}
+
+/* Sous-titres lisibles */
+.vjs-netflix video::cue {
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: clamp(14px, 1.9vw, 20px);
+  line-height: 1.35;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  padding: 0.25em 0.4em;
+  border-radius: 6px;
+}
+
+/* Section info */
+.episode-info {
+  text-align: center;
+  color: var(--nf-dim);
+  margin-top: 12px;
+}
+
+.vjs-loading-spinner {
+  display: none !important;
+}
+
+/* overlay cliquable seulement sur ses boutons */
+.netflix-player-wrapper {
+  position: relative;
+}
+.ad-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+}
+.ad-chip,
+.ad-skip,
+.ad-cta {
+  pointer-events: auto;
+  position: absolute;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  font-weight: 700;
+}
+.ad-chip {
+  top: 12px;
+  padding: 6px 10px;
+}
+.ad-skip {
+  top: 12px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.ad-cta {
+  top: 52px;
+  padding: 6px 10px;
+  text-decoration: none;
+}
+
+/* masquer certains contrôles pendant la pub */
+.vjs-netflix.is-ad .vjs-playback-rate,
+.vjs-netflix.is-ad .vjs-subs-caps-button,
+.vjs-netflix.is-ad .vjs-audio-button,
+.vjs-netflix.is-ad .vjs-remaining-time,
+.vjs-netflix.is-ad .vjs-quality-selector {
+  display: none !important;
+}
+.vjs-netflix.is-ad .vjs-progress-control {
+  pointer-events: none;
+  opacity: 0.5;
+}

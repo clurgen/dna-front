@@ -1,0 +1,71 @@
+.ad-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  pointer-events: auto;
+}
+.ad-chip {
+  margin: 12px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+  top: 12px;
+  padding: 6px 10px;
+}
+.ad-skip {
+  margin: 12px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+  top: 12px;
+  padding: 8px 12px;
+}
+.ad-skip:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+.ad-cta {
+  top: 52px;
+  padding: 6px 10px;
+  text-decoration: none;
+}
+
+.ad-skip:hover,
+.ad-cta:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* Seuls ces éléments sont cliquables */
+.ad-chip,
+.ad-skip,
+.ad-cta {
+  pointer-events: auto;
+  position: absolute;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  font-weight: 700;
+}
+
+.ad-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none; /* ← Laisse passer les clics vers Video.js */
+}
+
+.netflix-player-wrapper {
+  position: relative;
+}

@@ -1,0 +1,331 @@
+/*Hero-carroussel*/
+:root {
+  --hero-radius: 16px;
+}
+.hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--hero-radius);
+}
+.hero__stage {
+  position: relative;
+  min-height: 68vh;
+}
+
+:root {
+  --page-bg-rgb: 11 11 14; /* #0b0b0e */
+  --left-soft: 5%; /* où commence le fade */
+  --feather: 10%; /* largeur de la transition */
+  --right-clear: 35%; /* partie droite sans fade */
+}
+
+/* La couleur de fond qui apparaîtra sous l'image */
+.hero__stage {
+  background: rgb(var(--page-bg-rgb));
+}
+
+/* L’image se fond vers la gauche (masque → plus de coupure) */
+.hero__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Chrome/Safari */
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0) 0 var(--left-soft),
+    rgba(0, 0, 0, 1) calc(var(--left-soft) + var(--feather)),
+    rgba(0, 0, 0, 1) calc(100% - var(--right-clear)),
+    rgba(0, 0, 0, 0) 100%
+  );
+  /* Firefox */
+  mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0) 0 var(--left-soft),
+    rgba(0, 0, 0, 1) calc(var(--left-soft) + var(--feather)),
+    rgba(0, 0, 0, 1) calc(100% - var(--right-clear)),
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* Garde le fondu vertical si souhaité (sans double 0%) */
+.hero__overlay-vert {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(var(--page-bg-rgb) / 0.85) 0%,
+    rgba(var(--page-bg-rgb) / 0.55) 28%,
+    rgba(var(--page-bg-rgb) / 0.25) 58%,
+    rgba(var(--page-bg-rgb) / 0) 82%
+  );
+}
+
+@media (max-width: 767px) {
+  /* transition plus courte en mobile */
+  .hero__backdrop {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0) 0 8%,
+      rgba(0, 0, 0, 1) 18%,
+      rgba(0, 0, 0, 1) 75%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0) 0 8%,
+      rgba(0, 0, 0, 1) 18%,
+      rgba(0, 0, 0, 1) 75%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+}
+
+/* Bas : fondu progressif (évite le double 0%) */
+.hero__overlay-vert {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(var(--overlay-rgb) / 0.85) 0%,
+    rgba(var(--overlay-rgb) / 0.55) 28%,
+    rgba(var(--overlay-rgb) / 0.25) 58%,
+    rgba(var(--overlay-rgb) / 0) 82%
+  );
+}
+
+.hero__content {
+  position: absolute; /* ancrage */
+  z-index: 1;
+  color: #fff;
+  left: clamp(16px, 8vw, 80px);
+  bottom: clamp(24px, 12vh, 160px);
+  max-width: min(500px, 35vw);
+  padding-right: 24px;
+  text-align: left;
+  margin: 0;
+}
+
+.hero__content::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -20px -28px -20px -28px;
+  background: radial-gradient(
+    120% 120% at 10% 60%,
+    rgba(11, 11, 14, 0.78) 0%,
+    rgba(11, 11, 14, 0.55) 45%,
+    rgba(11, 11, 14, 0) 75%
+  );
+  filter: blur(8px);
+  pointer-events: none;
+  border-radius: 18px;
+}
+
+.hero__logo {
+  max-height: 160px;
+  width: auto;
+  margin: 0 auto 16px;
+  display: block;
+}
+.hero__title {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0 0 16px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+.hero__tags {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(11, 11, 14, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  box-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.25) inset,
+    0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: saturate(140%) blur(2px);
+}
+
+.hero__desc {
+  display: none;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+  text-shadow:
+    0 2px 18px rgba(0, 0, 0, 0.9),
+    0 0 1px rgba(0, 0, 0, 0.6);
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.btn--primary {
+  background: #fff;
+  color: #000;
+}
+.btn--primary:hover {
+  background: #e6e6e6;
+}
+.btn--ghost {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.hero__ctas {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+.hero__next-md {
+  display: none;
+}
+
+.hero__arrows {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  padding: 0 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.arrow {
+  pointer-events: auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+}
+
+.hero__dots {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 20px;
+  display: flex;
+  gap: 8px;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.4);
+}
+.dot.is-active {
+  width: 24px;
+  background: #fff;
+  transition: width 0.2s;
+}
+
+.hero__backdrop-pic {
+  position: absolute;
+  inset: 0;
+}
+.hero__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* valeur par défaut: on regarde 70% de la largeur (donc décalé à droite) */
+.hero__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus-x, 70%) center; /* desktop */
+}
+
+/* ≥ 768px : comme ADN */
+@media (min-width: 768px) {
+  .hero__stage {
+    min-height: 76vh;
+  }
+  .hero__overlay-left {
+    display: block;
+  }
+  .hero__logo {
+    margin-left: 0;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
+  }
+  .hero__title {
+    font-size: 48px;
+  }
+  .hero__tags {
+    justify-content: flex-start;
+  }
+  .hero__desc {
+    display: block;
+    max-width: 760px;
+    margin-bottom: 32px;
+    display: -webkit-box;
+    /* -webkit-line-clamp: 5; */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .hero__ctas {
+    justify-content: flex-start;
+  }
+  .hero__next-md {
+    display: inline-flex;
+  }
+  .hero__backdrop {
+    object-position: var(--focus-x-mobile, 60%) center;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero__overlay-left {
+    display: block;
+  }
+  .hero__content {
+    left: 16px;
+    right: 16px;
+    bottom: 14vh;
+    max-width: none;
+    text-align: center;
+    padding: 0;
+  }
+}
+
+/* plein écran + sous le header */
+.hero--fullscreen {
+  margin-top: calc(var(--header-offset, 0px) * -1); /* passe sous le header */
+  border-radius: 0;
+}
+.hero--fullscreen .hero__stage {
+  min-height: calc(100svh - 0px); /* plein viewport (utilise svh pour mobile) */
+}

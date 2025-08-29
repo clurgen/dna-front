@@ -1,0 +1,86 @@
+/* valeurs par défaut si non définies globalement */
+:root {
+  --radius: 10px;
+  --card: #11131a;
+  --border: #222a33;
+  --overlay: rgba(0, 0, 0, 0.25);
+  --brand: #e21d2f;
+  --brand-dark: #9a1620;
+  --fg-dim: #bfc7d3;
+}
+
+.work-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.wc-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--ratio, 16/9);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.wc-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.wc-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #0f1218, #0b0e13);
+  color: var(--fg-dim);
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.wc-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--overlay);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.work-card:hover .wc-overlay {
+  opacity: 1;
+}
+
+.wc-tag {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  padding: 4px 8px;
+  font-size: 11px;
+  line-height: 1;
+  color: #fff;
+  background: var(--brand-dark);
+  border-radius: 10px;
+}
+.wc-tag.is-highlight {
+  background: var(--brand);
+}
+
+.wc-meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 8px 10px;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.6) 100%);
+}
+.wc-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

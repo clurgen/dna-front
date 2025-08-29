@@ -1,0 +1,17 @@
+.rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 0 4px;
+  -webkit-overflow-scrolling: touch;
+}
+.rail__item {
+  flex: 0 0 auto;
+  width: clamp(140px, 45vw, 200px);
+}
+.rail--snap {
+  scroll-snap-type: x mandatory;
+}
+.rail--snap .rail__item {
+  scroll-snap-align: start;
+}

@@ -1,0 +1,129 @@
+:root {
+  /* utilise tes variables globales si présentes, sinon fallback */
+  --info-radius: 16px;
+  --info-bd: rgba(255, 255, 255, 0.08);
+  --info-bg1: #220f0f;
+  --info-bg2: #0b1218;
+  --info-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --info-title: #ff2e2e; /* bleu titre */
+  --info-text: #ffffff; /* texte principal */
+  --info-dim: #ffffff; /* texte secondaire */
+  --brand: #e21d2f; /* ton rouge DNA pour liens (si voulu) */
+}
+
+.info-section {
+  padding: 24px 0 48px;
+}
+
+.info-card {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  border: 1px solid var(--info-bd);
+  border-radius: var(--info-radius);
+  background: linear-gradient(180deg, var(--info-bg1), var(--info-bg2));
+  box-shadow: var(--info-shadow);
+}
+
+@media (min-width: 768px) {
+  .info-card {
+    padding: 32px 36px;
+  }
+}
+
+.info-card h2 {
+  margin: 0 0 18px;
+  font-size: clamp(24px, 3vw, 40px);
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--info-title);
+}
+
+.info-qa {
+  margin: 0;
+}
+.qa + .qa {
+  margin-top: 18px;
+}
+
+.qa dt {
+  font-weight: 700;
+  color: var(--info-text);
+  margin: 0 0 6px;
+}
+
+.qa dd {
+  margin: 0;
+  color: var(--info-dim);
+  line-height: 1.7;
+}
+
+.info-card a {
+  color: #8fd1ff; /* liens bleus comme la capture */
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.info-card a:hover {
+  opacity: 0.9;
+}
+
+/* conteneur existant… */
+.info-section {
+  padding: 24px 0 48px;
+}
+
+/* grille carte + chibi */
+.info-layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  gap: 24px;
+  align-items: start;
+  grid-template-columns: 1fr; /* mobile: empilé */
+}
+@media (min-width: 1024px) {
+  .info-layout {
+    grid-template-columns: 1fr 260px;
+  } /* carte + colonne chibi */
+}
+
+/* carte existante (garde tes styles) */
+.info-card {
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #1a1212, #0b151c);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* chibi à droite */
+.info-chibi {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.info-chibi img {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.5));
+  animation: float 4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .info-chibi img {
+    animation: none;
+  }
+}
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
